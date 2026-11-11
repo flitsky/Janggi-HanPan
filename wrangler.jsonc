@@ -2,7 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "janggi-hanpan",
   "compatibility_date": "2026-09-18",
-  // 공개 주소는 janggi-hanpan.app.rezen.dev(대시보드 Custom Domain) 하나다.
+  // Custom Domain janggi-hanpan.app.rezen.dev(대시보드)에 붙어 있지만, 2026-11-11부터 그 주소는 zone Single Redirect가
+  // https://rezen.dev/apps/janggi-hanpan/ 로 경로를 보존해 301하므로 이 Worker는 요청을 받지 않는다.
+  // Worker와 Custom Domain은 그 호스트의 DNS 레코드와 인증서를 유지하려고 지우지 않는다.
   // workers.dev 사본과 버전별 미리보기 URL은 끈다. routes를 비워 두는 동안
   // wrangler는 대시보드의 Custom Domain을 건드리지 않는다.
   "workers_dev": false,

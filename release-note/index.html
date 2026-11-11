@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <script>
         (function () {
-            var targetOrigin = 'https://janggi-hanpan.app.rezen.dev';
+            // 2026-11-11부터 장기 공식 주소는 rezen.dev/apps/janggi-hanpan/ 이다. 옛 주소 janggi-hanpan.app.rezen.dev는
+            // 같은 경로로 301되므로 그 주소를 거치지 않고 바로 보낸다(옛 tos·release-note·privacy 경로는 rezen.dev가 새 페이지로 다시 보낸다).
+            var targetBase = 'https://rezen.dev/apps/janggi-hanpan';
             var projectPath = '/Janggi-HanPan';
             var path = window.location.pathname;
 
@@ -17,11 +19,12 @@
                 path = path.slice(projectPath.length) || '/';
             }
 
-            window.location.replace(targetOrigin + path + window.location.search + window.location.hash);
+            window.location.replace(targetBase + path + window.location.search + window.location.hash);
         }());
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>업데이트 노트 - 장기 한판</title>
+    <link rel="canonical" href="https://rezen.dev/apps/janggi-hanpan/releases/">
     <style>
         :root {
             --primary: #2c3e50;
